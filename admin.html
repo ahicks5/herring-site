@@ -30,7 +30,14 @@
         input:focus { outline: none; border-color: var(--jade); box-shadow: 0 0 0 3px rgba(77,107,84,.15); }
         input[type=number] { width: 7rem; }
         .row { display: grid; grid-template-columns: 1fr 2fr auto; gap: .5rem; align-items: center; margin-bottom: .5rem; }
-        .row .x { border: 0; background: none; color: var(--muted); font-size: 1.4rem; cursor: pointer; padding: 0 .4rem; }
+        .review-row { border: 1px solid var(--line); border-radius: var(--radius); padding: .4rem .9rem .9rem; margin-bottom: .7rem; background: #fff; }
+        .review-row textarea { width: 100%; min-height: 4.5rem; padding: .7rem .85rem; font: inherit; font-size: .95rem; color: var(--ink); border: 1.5px solid var(--line); border-radius: var(--radius); resize: vertical; }
+        .review-row textarea:focus { outline: none; border-color: var(--jade); }
+        .review-row .meta { display: grid; grid-template-columns: 1.3fr 1fr 5rem auto; gap: .5rem; align-items: end; }
+        .review-row .meta label { margin-top: .6rem; }
+        .review-row .meta input[type=number] { width: 100%; }
+        .review-row .tools { display: flex; gap: .2rem; padding-bottom: .2rem; }
+        .row .x, .review-row .x { border: 0; background: none; color: var(--muted); font-size: 1.4rem; cursor: pointer; padding: 0 .4rem; }
         .row .x:hover { color: #9b2335; }
         .actions { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; margin-top: 1rem; }
         .btn--sm { padding: .55rem 1.1rem; font-size: .68rem; }
@@ -44,6 +51,7 @@
         .savebar .btn { white-space: nowrap; }
         .savebar { position: sticky; bottom: 0; background: var(--cream-2); padding: 1rem 0; border-top: 1px solid var(--line); display: flex; gap: .8rem; align-items: center; }
         .savebar .note { font-size: .82rem; color: var(--muted); }
+        @media (max-width: 560px) { .review-row .meta { grid-template-columns: 1fr 1fr; } }
         @media (max-width: 560px) { .row { grid-template-columns: 1fr auto; } .row input[data-k=url] { grid-column: 1 / 2; } }
     </style>
 </head>
@@ -101,6 +109,18 @@
         <input type="url" id="socInstagram">
         <label for="socSubstack">Substack</label>
         <input type="url" id="socSubstack">
+        <label for="socGoodreads">Goodreads author page</label>
+        <input type="url" id="socGoodreads">
+        <label for="socGoodreadsBook">Goodreads book page</label>
+        <input type="url" id="socGoodreadsBook">
+    </section>
+
+    <section class="card" data-needs-load>
+        <h2>Reader reviews</h2>
+        <p class="hint">Shown on the Books page in this order. The <strong>first</strong> one is also featured on the Home page.
+            To add an Amazon or Goodreads review, copy a short quote and the reviewer’s first name (and last initial).</p>
+        <div id="reviewRows"></div>
+        <button class="btn btn--ghost btn--sm" id="addReview" type="button">+ Add a review</button>
     </section>
 
     <section class="card" data-needs-load>
@@ -195,6 +215,38 @@
         $('buyRows').appendChild(row);
     };
 
+    /* ---- Review rows ---- */
+    var addReview = function (r) {
+        r = r || { rating: 5 };
+        var row = document.createElement('div');
+        row.className = 'review-row';
+        row.innerHTML =
+            '<label>Quote</label><textarea data-k="quote" placeholder="Couldn’t put it down…"></textarea>' +
+            '<div class="meta">' +
+                '<div><label>Reviewer</label><input type="text" data-k="name" placeholder="Jane D."></div>' +
+                '<div><label>Source</label><input type="text" data-k="source" placeholder="Amazon"></div>' +
+                '<div><label>Stars</label><input type="number" data-k="rating" min="0" max="5"></div>' +
+                '<div class="tools">' +
+                    '<button type="button" class="x" data-move="-1" aria-label="Move up">&uarr;</button>' +
+                    '<button type="button" class="x" data-move="1" aria-label="Move down">&darr;</button>' +
+                    '<button type="button" class="x" data-del aria-label="Remove">&times;</button>' +
+                '</div>' +
+            '</div>';
+        row.querySelector('[data-k=quote]').value = r.quote || '';
+        row.querySelector('[data-k=name]').value = r.name || '';
+        row.querySelector('[data-k=source]').value = r.source || '';
+        row.querySelector('[data-k=rating]').value = r.rating == null ? 5 : r.rating;
+        if (r.url) row.dataset.url = r.url;
+        row.querySelector('[data-del]').addEventListener('click', function () { row.remove(); });
+        row.querySelectorAll('[data-move]').forEach(function (b) {
+            b.addEventListener('click', function () {
+                if (b.getAttribute('data-move') === '-1') { if (row.previousElementSibling) row.parentNode.insertBefore(row, row.previousElementSibling); }
+                else if (row.nextElementSibling) row.parentNode.insertBefore(row.nextElementSibling, row);
+            });
+        });
+        $('reviewRows').appendChild(row);
+    };
+
     /* ---- Form <-> JSON ---- */
     var fill = function (s) {
         var a = s.announcement || {}, soc = s.social || {}, sp = s.substackPosts || {};
@@ -206,6 +258,10 @@
         (s.buyLinks || []).forEach(function (l) { addRow(l.label, l.url); });
         $('socInstagram').value = soc.instagram || '';
         $('socSubstack').value = soc.substack || '';
+        $('socGoodreads').value = soc.goodreads || '';
+        $('socGoodreadsBook').value = soc.goodreadsBook || '';
+        $('reviewRows').innerHTML = '';
+        (s.reviews || []).forEach(addReview);
         $('postsShow').checked = sp.show !== false;
         $('postsCount').value = sp.count || 3;
     };
@@ -224,7 +280,16 @@
         });
         var annLink = $('annLink').value.trim();
         if (annLink && !isUrl(annLink)) errors.push('Announcement link must start with https://');
-        ['socInstagram', 'socSubstack'].forEach(function (id) {
+        var reviews = [];
+        $('reviewRows').querySelectorAll('.review-row').forEach(function (row) {
+            var v = function (k) { return row.querySelector('[data-k=' + k + ']').value.trim(); };
+            if (!v('quote')) return;
+            var r = { quote: v('quote').replace(/^["\u201c]+|["\u201d]+$/g, ''), name: v('name'), source: v('source'),
+                      rating: Math.max(0, Math.min(5, parseInt(v('rating'), 10) || 0)) };
+            if (row.dataset.url) r.url = row.dataset.url;
+            reviews.push(r);
+        });
+        ['socInstagram', 'socSubstack', 'socGoodreads', 'socGoodreadsBook'].forEach(function (id) {
             var v = $(id).value.trim();
             if (v && !isUrl(v)) errors.push('Social links must start with https://');
         });
@@ -241,8 +306,11 @@
         out.buyLinks = buy;
         out.social = Object.assign({}, out.social, {
             instagram: $('socInstagram').value.trim(),
-            substack: $('socSubstack').value.trim()
+            substack: $('socSubstack').value.trim(),
+            goodreads: $('socGoodreads').value.trim(),
+            goodreadsBook: $('socGoodreadsBook').value.trim()
         });
+        out.reviews = reviews;
         out.substackPosts = {
             show: $('postsShow').checked,
             count: Math.min(12, Math.max(1, parseInt($('postsCount').value, 10) || 3))
@@ -295,6 +363,7 @@
     $('loadBtn').addEventListener('click', load);
     $('saveBtn').addEventListener('click', save);
     $('addBuy').addEventListener('click', function () { addRow('', ''); });
+    $('addReview').addEventListener('click', function () { addReview(); });
     $('refreshPosts').addEventListener('click', refreshPosts);
     $('forgetBtn').addEventListener('click', function () {
         store.clear(); $('token').value = ''; $('remember').checked = false;

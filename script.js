@@ -153,6 +153,35 @@
             if (u) el.href = u;
         });
 
+        // Reader reviews (Books page list + featured quote on Home = first review)
+        var reviews = (site.reviews || []).filter(function (r) { return r && r.quote; });
+        var stars = function (n) {
+            n = Math.max(0, Math.min(5, parseInt(n, 10) || 0));
+            return n ? '<p class="review__stars" aria-label="' + n + ' out of 5 stars">' + new Array(n + 1).join('\u2605') + '</p>' : '';
+        };
+        var cite = function (r, linkSource) {
+            var src = esc(r.source || '');
+            var url = safeUrl(r.url) || (/goodreads/i.test(r.source || '') ? safeUrl(social.goodreadsBook) : '');
+            if (src && url && linkSource) src = '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + src + '</a>';
+            return '<figcaption>&mdash; ' + esc(r.name || 'A reader') + (src ? ' &middot; ' + src : '') + '</figcaption>';
+        };
+        var quote = function (r) { return '<blockquote>\u201c' + esc(r.quote) + '\u201d</blockquote>'; };
+        var list = document.querySelector('[data-reviews]');
+        var featured = document.querySelector('[data-review-featured]');
+        if (Array.isArray(site.reviews)) {
+            if (list) {
+                list.innerHTML = reviews.map(function (r) {
+                    return '<figure class="review">' + stars(r.rating) + quote(r) + cite(r, false) + '</figure>';
+                }).join('');
+                var wrap = list.closest('.reviews');
+                if (wrap) wrap.hidden = !reviews.length;
+            }
+            if (featured) {
+                if (reviews.length) featured.innerHTML = stars(reviews[0].rating) + quote(reviews[0]) + cite(reviews[0], true);
+                featured.hidden = !reviews.length;
+            }
+        }
+
         return site;
     };
 

@@ -301,7 +301,32 @@ body {
 .tag { font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; padding: .45rem .9rem; border-radius: 100px; }
 .tags--crimson .tag { background: rgba(194,58,82,.12); color: #ec8497; border: 1px solid rgba(194,58,82,.4); }
 
+/* Outline button for the dark book page (Goodreads) */
+.btn--outline-crimson { background: transparent; color: #ec8497; border-color: rgba(194,58,82,.55); margin-bottom: 1.6rem; }
+.btn--outline-crimson:hover { background: rgba(194,58,82,.14); color: #f4e9ea; border-color: #c23a52; transform: translateY(-2px); }
+.buylinks--stack { margin-bottom: .6rem; }
+
+/* Reader reviews */
+.review blockquote { font-family: var(--serif); font-style: italic; line-height: 1.45; }
+.review__stars { color: #d9a441; letter-spacing: .18em; font-size: .95rem; line-height: 1; margin-bottom: .55rem; }
+.review figcaption { font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; margin-top: .6rem; }
+.reviews { margin-top: 2.6rem; padding-top: 2.2rem; border-top: 1px solid var(--r-line); }
+.reviews__title { font-family: var(--serif); font-weight: 600; font-size: clamp(1.7rem, 4vw, 2.2rem); color: var(--r-head); margin-bottom: 1.4rem; }
+.reviews__list { display: grid; gap: 1.1rem; }
+.release .review { padding: 1.3rem 1.5rem; background: rgba(255,255,255,.03); border: 1px solid var(--r-line); border-left: 3px solid var(--r-crimson); border-radius: var(--radius); }
+.release .review blockquote { font-size: 1.25rem; color: var(--r-head); }
+.release .review figcaption { color: var(--r-muted); }
+.release__body .review .review__stars { color: #d9a441; margin-bottom: .55rem; }
+.reviews__more { display: inline-block; margin-top: 1.4rem; font-size: .76rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #ec8497; }
+.reviews__more:hover { color: var(--r-head); }
+.review--featured { margin: -.6rem 0 1.9rem; padding-left: 1.1rem; border-left: 2px solid var(--sage); max-width: 50ch; }
+.review--featured blockquote { font-size: 1.2rem; color: var(--cream); }
+.review--featured figcaption { color: var(--sage); }
+.review--featured figcaption a { border-bottom: 1px solid rgba(155,174,142,.5); }
+.review--featured figcaption a:hover { color: var(--cream); }
+
 @media (max-width: 760px) {
+    .review--featured { text-align: left; margin-left: auto; margin-right: auto; }
     .release__grid { grid-template-columns: 1fr; }
     .release__cover-col { position: static; max-width: 320px; margin: 0 auto; }
 }

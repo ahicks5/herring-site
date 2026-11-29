@@ -33,7 +33,8 @@ the things that change often, without touching HTML:
 
 - an optional **announcement bar** across the top of every page
 - the **where-to-buy** buttons (Home + Books pages)
-- **Instagram / Substack** links
+- **reader reviews** (Books page; the first one is also featured on Home)
+- **Instagram / Substack / Goodreads** links
 - whether to show **recent Substack posts** on Home, and how many
 
 It edits **`data/site.json`** and saves it straight to `master` through the GitHub API, so changes go
@@ -109,6 +110,8 @@ footer means editing all four pages (plus `404.html` for shared styles).
 | **Headshot** | replace `images/author.jpg` (keep the `width`/`height` attributes accurate) |
 | **Logo / favicon** | replace `images/logo.png`, then regenerate `favicon.png` (square) and `apple-touch-icon.png` |
 | **Instagram URL** | `about.html` + `connect.html` — currently `https://instagram.com/c.r.herring` |
+| **Goodreads** | author page (About/Connect icons) + book page ("Add on Goodreads", review links) — `data/site.json` → `social.goodreads` / `social.goodreadsBook`, or via `admin.html` |
+| **Reviews** | `admin.html` → Reader reviews (stored in `data/site.json` → `reviews`; HTML in `books.html` / `index.html` is the fallback) |
 | **Substack URL** | `about.html` + `connect.html` — currently `https://crherring.substack.com` |
 | **TikTok** | removed until the account exists — re-add an `.iconbtn` link in `about.html` / `connect.html` |
 | **Site URL** | `og:url`, `canonical`, JSON-LD, `sitemap.xml`, `robots.txt`, `404.html` all hardcode `https://www.chrislynrherring.com/` — update everywhere if the domain changes |

@@ -6,15 +6,43 @@
     "linkText": ""
   },
   "buyLinks": [
-    { "label": "Amazon", "url": "https://www.amazon.com/dp/1637848234" },
-    { "label": "Barnes & Noble", "url": "https://www.barnesandnoble.com/w/the-last-city-chrislyn-r-herring/1150711027?ean=9781637848234" }
+    {
+      "label": "Amazon",
+      "url": "https://www.amazon.com/dp/1637848234"
+    },
+    {
+      "label": "Barnes & Noble",
+      "url": "https://www.barnesandnoble.com/w/the-last-city-chrislyn-r-herring/1150711027?ean=9781637848234"
+    }
   ],
   "social": {
     "instagram": "https://instagram.com/c.r.herring",
-    "substack": "https://crherring.substack.com"
+    "substack": "https://crherring.substack.com",
+    "goodreads": "https://www.goodreads.com/author/show/71181516.Chrislyn_R_Herring",
+    "goodreadsBook": "https://www.goodreads.com/book/show/255169192-the-last-city"
   },
   "substackPosts": {
     "show": true,
     "count": 3
-  }
+  },
+  "reviews": [
+    {
+      "quote": "It took only the first chapter to get me hooked. I appreciate the story being told from the point of view of each character — it truly gives you a better understanding of their circumstances. Truly an amazing read.",
+      "name": "Daniela H.",
+      "source": "Goodreads",
+      "rating": 5
+    },
+    {
+      "quote": "A wonderfully written, fun, dystopian style read!! Once I started reading I couldn’t put the book down! Definitely recommend!",
+      "name": "Bailey C.",
+      "source": "Goodreads",
+      "rating": 5
+    },
+    {
+      "quote": "If you’re looking for a dark fantasy that throws you straight into danger, The Last City: Age of Darkness definitely caught my attention.",
+      "name": "Sneha",
+      "source": "Goodreads",
+      "rating": 5
+    }
+  ]
 }
