@@ -98,4 +98,102 @@
         });
     });
 
+    /* ---------- Editable content (data/site.json, managed via admin.html) ----------
+       The HTML ships with sensible defaults, so the site still works if this
+       file is missing or JS is off; the JSON just overrides them. */
+    var getJSON = function (url) {
+        return fetch(url, { cache: 'no-cache' }).then(function (r) {
+            if (!r.ok) throw new Error(url + ' ' + r.status);
+            return r.json();
+        });
+    };
+    var esc = function (s) {
+        return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+    };
+    var safeUrl = function (u) { return /^https?:\/\//i.test(u || '') ? u : ''; };
+
+    var applyContent = function (site) {
+        // Announcement bar
+        var a = site.announcement || {};
+        var main = document.getElementById('main');
+        if (a.enabled && a.text && main) {
+            var bar = document.createElement('div');
+            bar.className = 'announce';
+            var link = safeUrl(a.link);
+            bar.innerHTML = '<div class="wrap announce__inner"><span>' + esc(a.text) + '</span>' +
+                (link ? ' <a href="' + esc(link) + '" class="announce__link">' + esc(a.linkText || 'Learn more') + ' &rarr;</a>' : '') +
+                '</div>';
+            main.insertBefore(bar, main.firstChild);
+        }
+
+        // Buy links
+        var links = (site.buyLinks || []).filter(function (l) { return l && l.label && safeUrl(l.url); });
+        if (links.length) {
+            document.querySelectorAll('[data-buylinks]').forEach(function (box) {
+                var cls = box.getAttribute('data-buylinks');
+                box.querySelectorAll('a').forEach(function (el) { el.remove(); });
+                links.forEach(function (l) {
+                    var el = document.createElement('a');
+                    el.className = cls;
+                    el.href = l.url;
+                    el.target = '_blank';
+                    el.rel = 'noopener';
+                    el.textContent = l.label;
+                    box.appendChild(el);
+                });
+            });
+        }
+
+        // Social links
+        var social = site.social || {};
+        document.querySelectorAll('[data-social]').forEach(function (el) {
+            var u = safeUrl(social[el.getAttribute('data-social')]);
+            if (u) el.href = u;
+        });
+
+        return site;
+    };
+
+    /* ---------- Recent Substack posts (data/posts.json, refreshed by GitHub Action) ---------- */
+    var renderPosts = function (site) {
+        var section = document.querySelector('[data-substack-posts]');
+        var list = section && section.querySelector('[data-substack-list]');
+        var opts = (site && site.substackPosts) || {};
+        if (!list || opts.show === false) return;
+        getJSON('data/posts.json').then(function (data) {
+            var posts = (data.posts || []).slice(0, opts.count || 3);
+            if (!posts.length) return;
+            list.innerHTML = posts.map(function (p) {
+                var url = safeUrl(p.url);
+                if (!url) return '';
+                var img = safeUrl(p.image);
+                var date = p.date ? new Date(p.date + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : '';
+                return '<a class="post" href="' + esc(url) + '" target="_blank" rel="noopener">' +
+                    (img ? '<div class="post__img"><img src="' + esc(img) + '" alt="" loading="lazy"></div>' : '<div class="post__img post__img--blank" aria-hidden="true"><svg viewBox="0 0 120 120"><use href="#sprig"></use></svg></div>') +
+                    '<div class="post__body">' +
+                        (date ? '<p class="post__date">' + esc(date) + '</p>' : '') +
+                        '<h3 class="post__title">' + esc(p.title) + '</h3>' +
+                        (p.excerpt ? '<p class="post__excerpt">' + esc(p.excerpt) + '</p>' : '') +
+                        '<span class="post__more">Read on Substack &rarr;</span>' +
+                    '</div></a>';
+            }).join('');
+            list.querySelectorAll('.post__img img').forEach(function (im) {
+                im.addEventListener('error', function () {
+                    var box = im.parentNode;
+                    box.classList.add('post__img--blank');
+                    box.innerHTML = '<svg viewBox="0 0 120 120" aria-hidden="true"><use href="#sprig"></use></svg>';
+                });
+            });
+            section.hidden = false;
+            section.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+        }).catch(function () { /* no posts: section stays hidden */ });
+    };
+
+    getJSON('data/site.json')
+        .then(applyContent)
+        .catch(function () { return {}; })
+        .then(renderPosts);
+
 })();

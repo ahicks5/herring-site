@@ -26,6 +26,33 @@ Four pages sharing one stylesheet and one script:
 
 ---
 
+## Admin, editable content & Substack posts
+
+**`admin.html`** is a small, unlisted admin page (`noindex`, blocked in `robots.txt`) for editing
+the things that change often, without touching HTML:
+
+- an optional **announcement bar** across the top of every page
+- the **where-to-buy** buttons (Home + Books pages)
+- **Instagram / Substack** links
+- whether to show **recent Substack posts** on Home, and how many
+
+It edits **`data/site.json`** and saves it straight to `master` through the GitHub API, so changes go
+live like any other push. To sign in, create a GitHub **fine-grained personal access token**
+scoped to only this repo with *Contents: Read and write* (plus *Actions: Read and write* for the
+"Refresh posts now" button) and paste it into the page. The token stays in that browser only
+(optionally remembered in localStorage) and is never stored on the site.
+
+The HTML keeps working defaults, and `script.js` overrides them from `data/site.json` at load time.
+If the JSON is missing or broken, the site falls back to what's in the HTML.
+
+**Recent Substack posts:** Substack's RSS feed can't be read from the browser (no CORS), so
+`.github/workflows/substack.yml` runs `scripts/fetch_substack.py` every 6 hours (or on demand)
+and commits the latest posts to **`data/posts.json`**. The Home page's "Latest on Substack"
+section reads that file and stays hidden if there are no posts.
+Run it locally with `python3 scripts/fetch_substack.py`.
+
+---
+
 ## Quick Start
 
 Open `index.html` in your browser, or run any static server:
@@ -47,7 +74,13 @@ HerringWebsite/
 ├── connect.html            # Newsletter signup
 ├── 404.html                # GitHub Pages not-found page (uses absolute root paths)
 ├── styles.css              # All styles ("forest whimsical" theme + book-page dark theme)
-├── script.js               # Vanilla JS (nav, mobile menu, countdown, reveal, form placeholder)
+├── admin.html              # Unlisted content editor (saves data/site.json via GitHub API)
+├── script.js               # Vanilla JS (nav, menu, reveal, site.json content, Substack posts)
+├── data/
+│   ├── site.json           # Editable content (announcement, buy links, socials, post settings)
+│   └── posts.json          # Recent Substack posts (auto-refreshed by GitHub Action)
+├── scripts/fetch_substack.py
+├── .github/workflows/substack.yml
 ├── robots.txt / sitemap.xml
 ├── README.md               # This file
 ├── ref/                    # Design references (logo, palette, headshot source)
@@ -69,7 +102,7 @@ footer means editing all four pages (plus `404.html` for shared styles).
 | What | Where |
 |------|-------|
 | **Book title** | `index.html` (highlight section), `books.html` (title, synopsis, JSON-LD), meta tags |
-| **Buy links** | retailer buttons in the `.buylinks` row on `index.html` (highlight) and `books.html` (cover column). Add a store by dropping another `<a class="btn buylink">` (home) or `<a class="btn btn--crimson btn--block">` (book page) into the `.buylinks__row` / `.buylinks--stack` |
+| **Buy links** | **easiest: `admin.html`.** Otherwise `data/site.json` (overrides the HTML), and the HTML defaults: retailer buttons in the `.buylinks` row on `index.html` (highlight) and `books.html` (cover column). Add a store by dropping another `<a class="btn buylink">` (home) or `<a class="btn btn--crimson btn--block">` (book page) into the `.buylinks__row` / `.buylinks--stack` |
 | **Cover image** | replace `images/book-cover.jpg` (update `src` + `og:image` if renamed) |
 | **Synopsis** | `books.html` → `.release__body` |
 | **Author bio** | `about.html` → `.about__text` |

@@ -72,13 +72,28 @@
                 <p class="highlight__blurb">The debut novel is here &mdash; step into a world where magic corrupts, love destroys, and no one is innocent.</p>
                 <div class="buylinks">
                     <p class="buylinks__label">Get your copy</p>
-                    <div class="buylinks__row">
+                    <div class="buylinks__row" data-buylinks="btn buylink">
                         <a href="https://www.amazon.com/dp/1637848234" class="btn buylink" target="_blank" rel="noopener">Amazon</a>
                         <a href="https://www.barnesandnoble.com/w/the-last-city-chrislyn-r-herring/1150711027?ean=9781637848234" class="btn buylink" target="_blank" rel="noopener">Barnes &amp; Noble</a>
                     </div>
                 </div>
                 <a href="books.html" class="btn btn--light btn--lg">Learn More</a>
             </div>
+        </div>
+    </section>
+
+    <!-- SUBSTACK: recent posts (filled from data/posts.json; stays hidden if none) -->
+    <section class="section journal" data-substack-posts hidden>
+        <div class="wrap">
+            <header class="section__head reveal">
+                <p class="eyebrow">From the Journal</p>
+                <h2 class="section__title">Latest on Substack</h2>
+                <span class="rule"></span>
+            </header>
+            <div class="journal__grid" data-substack-list></div>
+            <p class="journal__more">
+                <a href="https://crherring.substack.com" class="btn btn--ghost" data-social="substack" target="_blank" rel="noopener">Read more on Substack</a>
+            </p>
         </div>
     </section>
 

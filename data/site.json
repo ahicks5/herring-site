@@ -1,0 +1,20 @@
+{
+  "announcement": {
+    "enabled": false,
+    "text": "",
+    "link": "",
+    "linkText": ""
+  },
+  "buyLinks": [
+    { "label": "Amazon", "url": "https://www.amazon.com/dp/1637848234" },
+    { "label": "Barnes & Noble", "url": "https://www.barnesandnoble.com/w/the-last-city-chrislyn-r-herring/1150711027?ean=9781637848234" }
+  ],
+  "social": {
+    "instagram": "https://instagram.com/c.r.herring",
+    "substack": "https://crherring.substack.com"
+  },
+  "substackPosts": {
+    "show": true,
+    "count": 3
+  }
+}
