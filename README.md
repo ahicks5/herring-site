@@ -76,6 +76,7 @@ footer means editing all four pages (plus `404.html` for shared styles).
 | **Headshot** | replace `images/author.jpg` (keep the `width`/`height` attributes accurate) |
 | **Logo / favicon** | replace `images/logo.png`, then regenerate `favicon.png` (square) and `apple-touch-icon.png` |
 | **Instagram URL** | `about.html` + `connect.html` — currently `https://instagram.com/c.r.herring` |
+| **Substack URL** | `about.html` + `connect.html` — currently `https://crherring.substack.com` |
 | **TikTok** | removed until the account exists — re-add an `.iconbtn` link in `about.html` / `connect.html` |
 | **Site URL** | `og:url`, `canonical`, JSON-LD, `sitemap.xml`, `robots.txt`, `404.html` all hardcode `https://www.chrislynrherring.com/` — update everywhere if the domain changes |
 
