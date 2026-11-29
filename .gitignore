@@ -12,3 +12,6 @@ Thumbs.db
 
 # Local development
 *.log
+
+# Python
+__pycache__/
