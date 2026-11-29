@@ -22,7 +22,7 @@ Four pages sharing one stylesheet and one script:
 | **Home** | `index.html` | Hero (name, tagline, CTAs) + released-book highlight with buy links |
 | **Books** | `books.html` | The book: cover, synopsis, genre tags, release meta, buy links |
 | **About** | `about.html` | Bio + headshot + social links |
-| **Connect** | `connect.html` | Newsletter signup (the #1 CTA) + Instagram |
+| **Connect** | `connect.html` | Subscribe-on-Substack CTA + small book promo + social links |
 
 ---
 
@@ -72,7 +72,7 @@ HerringWebsite/
 ├── index.html              # Home
 ├── books.html              # The book (dark/crimson theme)
 ├── about.html              # Author bio
-├── connect.html            # Newsletter signup
+├── connect.html            # Substack subscribe + book promo
 ├── 404.html                # GitHub Pages not-found page (uses absolute root paths)
 ├── styles.css              # All styles ("forest whimsical" theme + book-page dark theme)
 ├── admin.html              # Unlisted content editor (saves data/site.json via GitHub API)
@@ -141,11 +141,10 @@ The book is now out, so no countdown runs on the live pages. The countdown handl
 for a future release, add a `.countdown` block with a `data-launch` attribute; when the date passes it
 is replaced with "Out now" and any `.highlight__date` / `.release__date` line switches to "Available now".
 
-### Connect the newsletter form (not yet wired)
+### Newsletter = Substack
 
-The form in `connect.html` currently fakes a success state in `script.js` — **it does not collect
-emails yet**. To make it live, point it at a provider (Formspree, Buttondown, Mailchimp,
-MailerLite, …) and replace the placeholder submit handler.
+There's no on-site signup form: "Subscribe" buttons link to `https://crherring.substack.com/subscribe`
+(built from `social.substack` in `data/site.json` + `data-social-path="/subscribe"`).
 
 ---
 

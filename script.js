@@ -81,22 +81,6 @@
         reveals.forEach(function (el) { el.classList.add('in'); });
     }
 
-    /* ---------- Newsletter / signup forms (placeholder submit) ---------- */
-    document.querySelectorAll('form.signup').forEach(function (form) {
-        form.addEventListener('submit', function (e) {
-            e.preventDefault();
-            var btn = form.querySelector('button[type="submit"]');
-            if (!btn) return;
-            var label = btn.textContent;
-            btn.textContent = 'Subscribed ✓';
-            btn.disabled = true;
-            setTimeout(function () {
-                btn.textContent = label;
-                btn.disabled = false;
-                form.reset();
-            }, 2400);
-        });
-    });
 
     /* ---------- Editable content (data/site.json, managed via admin.html) ----------
        The HTML ships with sensible defaults, so the site still works if this
@@ -150,7 +134,7 @@
         var social = site.social || {};
         document.querySelectorAll('[data-social]').forEach(function (el) {
             var u = safeUrl(social[el.getAttribute('data-social')]);
-            if (u) el.href = u;
+            if (u) el.href = u.replace(/\/+$/, '') + (el.getAttribute('data-social-path') || '');
         });
 
         // Reader reviews (Books page list + featured quote on Home = first review)
