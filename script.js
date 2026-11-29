@@ -161,7 +161,10 @@
         };
         var cite = function (r, linkSource) {
             var src = esc(r.source || '');
-            var url = safeUrl(r.url) || (/goodreads/i.test(r.source || '') ? safeUrl(social.goodreadsBook) : '');
+            var amazon = (site.buyLinks || []).filter(function (l) { return /amazon/i.test(l.label || '') && safeUrl(l.url); })[0];
+            var url = safeUrl(r.url) ||
+                (/goodreads/i.test(r.source || '') ? safeUrl(social.goodreadsBook) : '') ||
+                (/amazon/i.test(r.source || '') && amazon ? amazon.url.split('#')[0] + '#customerReviews' : '');
             if (src && url && linkSource) src = '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + src + '</a>';
             return '<figcaption>&mdash; ' + esc(r.name || 'A reader') + (src ? ' &middot; ' + src : '') + '</figcaption>';
         };

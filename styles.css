@@ -317,6 +317,8 @@ body {
 .release .review blockquote { font-size: 1.25rem; color: var(--r-head); }
 .release .review figcaption { color: var(--r-muted); }
 .release__body .review .review__stars { color: #d9a441; margin-bottom: .55rem; }
+.reviews__links { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; margin-top: 1.4rem; }
+.reviews__links .reviews__more { margin-top: 0; }
 .reviews__more { display: inline-block; margin-top: 1.4rem; font-size: .76rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #ec8497; }
 .reviews__more:hover { color: var(--r-head); }
 .review--featured { margin: -.6rem 0 1.9rem; padding-left: 1.1rem; border-left: 2px solid var(--sage); max-width: 50ch; }

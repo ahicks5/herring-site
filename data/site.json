@@ -27,9 +27,27 @@
   },
   "reviews": [
     {
+      "quote": "Loooved it. I knew from page five I’d be hooked.",
+      "name": "Angelica",
+      "source": "Amazon",
+      "rating": 5
+    },
+    {
+      "quote": "The themes of freedom, sacrifice, loyalty, and holding onto your humanity when everything around you is falling apart give the story a lot more depth than a simple good-vs-evil fantasy.",
+      "name": "Sneha",
+      "source": "Amazon",
+      "rating": 5
+    },
+    {
       "quote": "It took only the first chapter to get me hooked. I appreciate the story being told from the point of view of each character — it truly gives you a better understanding of their circumstances. Truly an amazing read.",
       "name": "Daniela H.",
       "source": "Goodreads",
+      "rating": 5
+    },
+    {
+      "quote": "What an incredible story and some really great characters. Looking forward to more.",
+      "name": "Andree S.",
+      "source": "Amazon",
       "rating": 5
     },
     {
@@ -39,9 +57,9 @@
       "rating": 5
     },
     {
-      "quote": "If you’re looking for a dark fantasy that throws you straight into danger, The Last City: Age of Darkness definitely caught my attention.",
-      "name": "Sneha",
-      "source": "Goodreads",
+      "quote": "Great book! Can’t wait for her next one!! Highly recommend!!",
+      "name": "Mary K.",
+      "source": "Amazon",
       "rating": 5
     }
   ]
