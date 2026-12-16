@@ -2,6 +2,13 @@
   "feed": "https://crherring.substack.com/feed",
   "posts": [
     {
+      "title": "Disco Hour",
+      "url": "https://crherring.substack.com/p/disco-hour",
+      "date": "2026-12-14",
+      "excerpt": "My favorite time of day.",
+      "image": ""
+    },
+    {
       "title": "Darkness Becomes Us",
       "url": "https://crherring.substack.com/p/the-crest-has-fallen",
       "date": "2026-12-07",
